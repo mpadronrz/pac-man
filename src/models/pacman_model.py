@@ -10,7 +10,7 @@ class PacMan:
     def __init__(self):
         pass
 
-    def move() -> None:
+    def move(self, dt: float) -> None:
         """
         change pacman's pixels
         """

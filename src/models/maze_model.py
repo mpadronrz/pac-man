@@ -4,7 +4,7 @@ class Maze:
     Atributes:
         matrix: list[list[int]]
         pellet_maze: list[list[int]]
-
+        remaining_pellets: int
     """
     def __init__(self):
         pass

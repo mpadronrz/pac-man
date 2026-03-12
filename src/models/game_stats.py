@@ -11,10 +11,10 @@ class GameStats:
     """
     class to get
     Atributes:
-        score values: Scores
+        score_values: Scores
         score: int
         lives: int
-        level: int
+        current_level: int
     """
 
     def __init__(self):

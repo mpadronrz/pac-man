@@ -14,7 +14,7 @@ class Ghost(ABC):
         pass
 
     @abstractmethod
-    def move() -> None:
+    def move(self, dt: float) -> None:
         """
         change pacman's pixels
         """
