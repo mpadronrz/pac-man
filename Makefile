@@ -1,4 +1,3 @@
-export UV_SKIP_WHEEL_FILENAME_CHECK=1
 SRC = src
 CONFIG_FILE = config.json
 VENV = .venv
