@@ -8,6 +8,7 @@ dependencies = [
     "mazegenerator",
     "pydantic>=2.12.5",
     "pygame>=2.6.1",
+    "pytest>=9.0.2",
 ]
 
 [dependency-groups]
@@ -18,4 +19,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-mazegenerator = { path = "libs/mazegenerator-00001-py3-none-any.whl" }
+mazegenerator = { path = "libs/mazegenerator-2.0.1-py3-none-any.whl" }

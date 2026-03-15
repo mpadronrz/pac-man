@@ -19,7 +19,7 @@ class PacMan:
         direction: tuple[int, int]: direction in whihc to move
         new_direction: Optional[tuple[int, int]]: next direction in whihc to move
     """
-    def __init__(self, position: Vector2, direction: Direction, maze: Maze, speed: int = 1):
+    def __init__(self, position: Vector2, direction: Direction, maze: Maze, speed: int = 100):
         self.position = position
         self.direction = direction
         self.new_direction: Optional[Direction] = None

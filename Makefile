@@ -1,3 +1,4 @@
+export UV_SKIP_WHEEL_FILENAME_CHECK=1
 SRC = src
 CONFIG_FILE = config.json
 VENV = .venv
@@ -43,4 +44,7 @@ clean:
 	@rm -rf .pytest_cache
 	@rm -rf $(VENV)
 
-.PHONY: all run clean lint lint-strict debug install
+test: install
+	$(UV_RUN) pytest -v
+
+.PHONY: all run clean lint lint-strict debug install test
