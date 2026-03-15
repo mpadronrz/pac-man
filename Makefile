@@ -43,4 +43,7 @@ clean:
 	@rm -rf .pytest_cache
 	@rm -rf $(VENV)
 
-.PHONY: all run clean lint lint-strict debug install
+test: install
+	$(UV_RUN) pytest -v
+
+.PHONY: all run clean lint lint-strict debug install test
