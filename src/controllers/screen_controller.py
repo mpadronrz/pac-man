@@ -4,8 +4,10 @@ from typing import Optional
 
 
 class ScreenType(Enum):
-    pass
-
+    """Enumeration of the different screens in the game."""
+    TITLE = 1
+    GAME = 2
+    END = 3
 
 
 class ScreenController(ABC):
