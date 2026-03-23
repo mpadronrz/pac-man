@@ -40,6 +40,38 @@ class PacMan:
         center_y = (grid_y * CELL_SIZE) + CELL_CENTER
         return (center_x, center_y)
 
+    def spawn_at(
+        self, position: Vector2, direction: Direction = Direction.RIGHT
+    ) -> None:
+        """
+        Teleport the entity to a specific coordinate and reset its orientation.
+
+        Used during level initialization or after a life is lost to place the
+        entity at a valid starting node. This also clears any buffered
+        input (new_direction) to ensure a clean state.
+
+        Args:
+            position: The Vector2 coordinates (x, y) for the spawn point.
+            direction: The initial Direction the entity should face.
+                Defaults to Direction.RIGHT.
+        """
+        self.position = position
+        self.direction = direction
+        self.new_direction = None
+
+    def add_maze(self, maze: Maze) -> None:
+        """
+        Inject the maze environment into the entity's context.
+
+        Provides pacman with a reference to the current layout, allowing
+        it to perform self-contained wall detection and pathing logic
+        without needing to query the GameController for every move.
+
+        Args:
+            maze: The Maze object containing the level's data.
+        """
+        self.maze = maze
+
     def move(self, dt: float) -> None:
         """
         change pacman's pixels
@@ -89,4 +121,3 @@ class PacMan:
             new_direction:tuple[int, int]: new direction in which pacman moves
         """
         self.new_direction = new_direction
-
