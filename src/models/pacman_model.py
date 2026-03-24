@@ -19,11 +19,10 @@ class PacMan:
         direction: tuple[int, int]: direction in whihc to move
         new_direction: Optional[tuple[int, int]]: next direction in whihc to move
     """
-    def __init__(self, position: Vector2, direction: Direction, maze: Maze, speed: int = 100):
+    def __init__(self, position: Vector2, direction: Direction, speed: int = 100):
         self.position = position
         self.direction = direction
         self.new_direction: Optional[Direction] = None
-        self.maze = maze
         self.powerd_up = False
         self.speed = speed
 
@@ -59,20 +58,7 @@ class PacMan:
         self.direction = direction
         self.new_direction = None
 
-    def add_maze(self, maze: Maze) -> None:
-        """
-        Inject the maze environment into the entity's context.
-
-        Provides pacman with a reference to the current layout, allowing
-        it to perform self-contained wall detection and pathing logic
-        without needing to query the GameController for every move.
-
-        Args:
-            maze: The Maze object containing the level's data.
-        """
-        self.maze = maze
-
-    def move(self, dt: float) -> None:
+    def move(self, maze: Maze, dt: float) -> None:
         """
         change pacman's pixels
         """
@@ -90,16 +76,16 @@ class PacMan:
                 distance_to_center = vec_to_center.length()
                 is_center_ahead = vec_to_center.dot(self.direction.vec) >= 0
 
-                if self.maze.is_traversable(self.current_cell, self.new_direction):
+                if maze.is_traversable(self.current_cell, self.new_direction):
                     if is_center_ahead and distance_to_center <= movement:
                         self.position = Vector2(self.current_cell_center)
                         movement -= distance_to_center
                         self.direction = self.new_direction
                         self.new_direction = None
-        self._move_straight(movement)
+        self._move_straight(maze, movement)
 
-    def _move_straight(self, movement: float) -> None:
-        if not self.maze.is_traversable(self.current_cell, self.direction):
+    def _move_straight(self, maze: Maze, movement: float) -> None:
+        if not maze.is_traversable(self.current_cell, self.direction):
             vec_to_center = Vector2(self.current_cell_center) - self.position
             distance_to_center = vec_to_center.length()
             is_center_ahead = vec_to_center.dot(self.direction.vec) >= 0
