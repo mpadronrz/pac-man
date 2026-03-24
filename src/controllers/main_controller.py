@@ -1,9 +1,54 @@
+from typing import Optional
+
+import pygame
+
+from src.controllers.title_controller import TitleController
+from src.models.parser.highscores_validator import HighscoresValidator
+from src.models.parser.settings_parser import SettingsParser
+from src.controllers.screen_controller import ScreenType
+from src.views.title_renderer import TitleRenderer
+
+
 class MainController:
-    """
-    abre una pantalla, ejecuta el TitleScreen
-    """
-    def __init__(self):
-        pass
+    """Orchestrates the game state machine and main execution loop."""
+
+    def __init__(
+        self,
+        settings: SettingsParser,
+        highscores: HighscoresValidator,
+    ) -> None:
+        """Initializes the main controller and pygame display."""
+        self.settings = settings
+        self.highscores = highscores
+
+        pygame.init()
+        pygame.display.set_caption("Pac-Man")
+
+        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        self.clock = pygame.time.Clock()
+
+        self.current_state: Optional[ScreenType] = ScreenType.TITLE
+        self.game_surface = pygame.Surface((800, 600))
+        self.screen_rect = self.screen.get_rect()
+        self.game_rect = self.game_surface.get_rect(
+            center=self.screen_rect.center
+        )
 
     def run(self) -> None:
-        pass
+        """Executes the master loop, routing to the active state."""
+        while self.current_state is not None:
+            if self.current_state == ScreenType.TITLE:
+                renderer = TitleRenderer(self.game_surface)
+                controller = TitleController(
+                    renderer=renderer,
+                    highscores_validator=self.highscores,
+                    screen=self.screen,
+                    game_surface=self.game_surface,
+                    game_rect=self.game_rect,
+                    clock=self.clock,
+                )
+                self.current_state = controller.run()
+            elif self.current_state == ScreenType.GAME:
+                self.current_state = None
+            elif self.current_state == ScreenType.END:
+                self.current_state = None

@@ -1,13 +1,12 @@
 import sys
 from enum import Enum
-from typing import Optional, TYPE_CHECKING
+from typing import List, Optional
 
 import pygame
 
 from src.controllers.screen_controller import ScreenController, ScreenType
-
-if TYPE_CHECKING:
-    from src.views.title_renderer import TitleRenderer
+from src.models.parser.highscores_validator import HighscoresValidator
+from src.views.title_renderer import TitleRenderer
 
 
 class TitleViewState(Enum):
@@ -19,17 +18,26 @@ class TitleViewState(Enum):
 
 
 class TitleController(ScreenController):
-    """Handles the logic and input for the title screen and its sub-menus."""
+    """Handles the logic and input for the title screen and menus."""
 
-    def __init__(self, renderer: "TitleRenderer") -> None:
-        """
-        Initialize the title screen with its dedicated renderer.
-
-        Args:
-            renderer: The view component responsible for drawing the menu.
-        """
+    def __init__(
+        self,
+        renderer: TitleRenderer,
+        highscores_validator: HighscoresValidator,
+        screen: pygame.Surface,
+        game_surface: pygame.Surface,
+        game_rect: pygame.Rect,
+        clock: pygame.time.Clock,
+    ) -> None:
+        """Initialize the title screen with its dependencies."""
         self.renderer = renderer
-        self.options: list[str] = [
+        self.highscores_validator = highscores_validator
+        self.screen = screen
+        self.game_surface = game_surface
+        self.game_rect = game_rect
+        self.clock = clock
+
+        self.options: List[str] = [
             "Start Game",
             "Highscores",
             "Instructions",
@@ -38,13 +46,30 @@ class TitleController(ScreenController):
         self.selected_index: int = 0
         self.current_view: TitleViewState = TitleViewState.MAIN
 
-    def handle_input(self) -> Optional[ScreenType]:
-        """
-        Process keyboard input based on the current active view.
+    def run(self) -> Optional[ScreenType]:
+        """Execute the title screen loop until a state change occurs."""
+        while True:
+            next_screen = self._handle_input()
+            if next_screen is not None:
+                return next_screen
 
-        Returns:
-            The next screen type to transition to, or None to stay.
-        """
+            self.screen.fill((0, 0, 0))
+
+            if self.current_view == TitleViewState.MAIN:
+                self.renderer.render_title(self)
+            elif self.current_view == TitleViewState.HIGHSCORES:
+                self.renderer.render_highscores(
+                    self, self.highscores_validator.scores
+                )
+            elif self.current_view == TitleViewState.INSTRUCTIONS:
+                self.renderer.render_instructions(self)
+
+            self.screen.blit(self.game_surface, self.game_rect)
+            pygame.display.flip()
+            self.clock.tick(60)
+
+    def _handle_input(self) -> Optional[ScreenType]:
+        """Process keyboard input based on the current active view."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit(0)
@@ -52,7 +77,7 @@ class TitleController(ScreenController):
             if event.type == pygame.KEYDOWN:
                 if self.current_view == TitleViewState.MAIN:
                     next_screen = self._handle_main_menu_input(event.key)
-                    if next_screen:
+                    if next_screen is not None:
                         return next_screen
                 else:
                     self._handle_sub_menu_input(event.key)
@@ -87,21 +112,3 @@ class TitleController(ScreenController):
         elif self.selected_index == 3:
             sys.exit(0)
         return None
-
-    def run(self) -> Optional[ScreenType]:
-        """
-        Execute the title screen loop iteration.
-
-        Returns:
-            The next screen to display.
-        """
-        next_screen = self.handle_input()
-
-        if self.current_view == TitleViewState.MAIN:
-            self.renderer.render_title(self)
-        elif self.current_view == TitleViewState.HIGHSCORES:
-            self.renderer.render_highscores(self)
-        elif self.current_view == TitleViewState.INSTRUCTIONS:
-            self.renderer.render_instructions(self)
-
-        return next_screen
