@@ -10,10 +10,20 @@ class Direction(Enum):
     LEFT = (-1, 0)
     RIGHT = (1, 0)
 
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int) -> None:
         self.x = x
         self.y = y
         self.vec = Vector2(x, y)
+        self.bit = self._get_bit(x, y)
+
+    def _get_bit(self, x: int, y: int) -> int:
+        bit_map = {
+            (0, -1): 1,
+            (1, 0):  2,
+            (0, 1):  4,
+            (-1, 0): 8
+        }
+        return bit_map[(x, y)]
 
     @property
     def opposite(self) -> "Direction":
