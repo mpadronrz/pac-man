@@ -13,8 +13,8 @@ class HighscoresValidator(BaseModel):
 
     def load_scores(self) -> None:
         """
-        Reads highscores from the file.
-        If invalid or incomplete, fills with defaults and overwrites.
+        Reads highscores from the file, ensuring exactly 10 sorted scores.
+        Truncates names to a maximum of 3 uppercase characters.
         """
         default_score = ("AAA", 0)
         needs_rewrite = False
@@ -22,8 +22,10 @@ class HighscoresValidator(BaseModel):
         try:
             with open(self.filename, "r", encoding="utf-8") as f:
                 data = json.load(f)
+                raw_scores = data.get("scores", [])
                 self.scores = [
-                    (item[0], item[1]) for item in data.get("scores", [])
+                    (str(item[0])[:3].upper(), int(item[1]))
+                    for item in raw_scores
                 ]
         except (FileNotFoundError, json.JSONDecodeError):
             self.scores = []
@@ -32,11 +34,18 @@ class HighscoresValidator(BaseModel):
             print(f"Error reading {self.filename}: {e}")
             sys.exit(1)
 
+        original_scores = list(self.scores)
+        self.scores.sort(key=lambda x: x[1], reverse=True)
+
         if len(self.scores) < 10:
-            self.scores.extend([default_score] * (10 - len(self.scores)))
+            padding = 10 - len(self.scores)
+            self.scores.extend([default_score] * padding)
             needs_rewrite = True
         elif len(self.scores) > 10:
             self.scores = self.scores[:10]
+            needs_rewrite = True
+
+        if self.scores != original_scores:
             needs_rewrite = True
 
         if needs_rewrite:
@@ -44,18 +53,15 @@ class HighscoresValidator(BaseModel):
 
     def add_highscore(self, new_score: Tuple[str, int]) -> None:
         """
-        Verifies if the new score qualifies for the top 10.
-        If it does, updates the list and writes to the file.
+        Replaces the lowest score if the new one is higher or equal.
+        Truncates the provided name to a maximum of 3 characters.
         """
-        is_top_10 = len(self.scores) < 10
-        is_better = (
-            len(self.scores) == 10 and new_score[1] > self.scores[-1][1]
-        )
+        sanitized_name = str(new_score[0])[:3].upper()
+        sanitized_score = (sanitized_name, int(new_score[1]))
 
-        if is_top_10 or is_better:
-            self.scores.append(new_score)
+        if sanitized_score[1] >= self.scores[-1][1]:
+            self.scores[-1] = sanitized_score
             self.scores.sort(key=lambda x: x[1], reverse=True)
-            self.scores = self.scores[:10]
             self.overwrite_scores()
 
     def overwrite_scores(self) -> None:
