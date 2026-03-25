@@ -2,10 +2,11 @@ from typing import Optional
 
 import pygame
 
+from src.controllers.end_controller import EndController
+from src.controllers.screen_controller import ScreenType
 from src.controllers.title_controller import TitleController
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import SettingsParser
-from src.controllers.screen_controller import ScreenType
 from src.views.title_renderer import TitleRenderer
 
 
@@ -34,6 +35,9 @@ class MainController:
             center=self.screen_rect.center
         )
 
+        self.last_score: int = 0
+        self.last_is_win: bool = False
+
     def run(self) -> None:
         """Executes the master loop, routing to the active state."""
         while self.current_state is not None:
@@ -51,4 +55,10 @@ class MainController:
             elif self.current_state == ScreenType.GAME:
                 self.current_state = None
             elif self.current_state == ScreenType.END:
-                self.current_state = None
+                end_controller = EndController(
+                    score=self.last_score,
+                    is_win=self.last_is_win,
+                    validator=self.highscores,
+                    screen=self.screen,
+                )
+                self.current_state = end_controller.run()
