@@ -1,20 +1,12 @@
 import sys
-from enum import Enum
 from typing import Optional
 
 import pygame
 
 from src.controllers.screen_controller import ScreenController, ScreenType
 from src.models.parser.highscores_validator import HighscoresValidator
+from src.models.states import EndViewState
 from src.views.end_renderer import EndRenderer
-
-
-class EndViewState(Enum):
-    """Enumeration of the different views within the end screen."""
-
-    WIN = 1
-    LOSE = 2
-    ENTER_NAME = 3
 
 
 class EndController(ScreenController):

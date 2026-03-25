@@ -53,7 +53,13 @@ class MainController:
                 )
                 self.current_state = controller.run()
             elif self.current_state == ScreenType.GAME:
-                self.current_state = None
+                """Mocking the game state to test the end screen."""
+                # This section right now is hardcoded to bypass the game and
+                # move the player to the "win" screen, needs to be replaced
+                # once the game part is done
+                self.last_score = 5000
+                self.last_is_win = True
+                self.current_state = ScreenType.END
             elif self.current_state == ScreenType.END:
                 end_controller = EndController(
                     score=self.last_score,

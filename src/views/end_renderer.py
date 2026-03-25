@@ -1,6 +1,6 @@
 import pygame
 
-from src.controllers.end_controller import EndViewState
+from src.models.states import EndViewState
 
 
 class EndRenderer:
