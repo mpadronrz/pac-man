@@ -31,6 +31,7 @@ class GameStats:
         self.lives = config.lives
         self.current_level = 1
         self.init_lives = config.lives
+        self.max_level = config.levels_quantity
 
     def lose_life(self) -> bool:
         """

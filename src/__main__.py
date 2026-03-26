@@ -1,10 +1,12 @@
 import sys
-
-import pygame
-
 from src.controllers.main_controller import MainController
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import file_parser, SettingsParser
+from src.models.game_stats import GameStats
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import pygame  # noqa: E402
 
 
 def main() -> None:
@@ -13,10 +15,12 @@ def main() -> None:
 
     highscores = HighscoresValidator(filename=settings.highscore_filename)
     highscores.load_scores()
+    game_stats: GameStats = GameStats(settings)
 
     main_controller = MainController(
         settings=settings,
         highscores=highscores,
+        game_stats=game_stats
     )
     main_controller.run()
 

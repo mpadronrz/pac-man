@@ -1,12 +1,12 @@
-import sys
 from enum import Enum
-from typing import List, Optional
-
-import pygame
-
+from typing import Optional
 from src.controllers.screen_controller import ScreenController, ScreenType
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.views.title_renderer import TitleRenderer
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import pygame  # noqa: E402
 
 
 class TitleViewState(Enum):
@@ -27,7 +27,6 @@ class TitleController(ScreenController):
         screen: pygame.Surface,
         game_surface: pygame.Surface,
         game_rect: pygame.Rect,
-        clock: pygame.time.Clock,
     ) -> None:
         """Initialize the title screen with its dependencies."""
         self.renderer = renderer
@@ -35,9 +34,8 @@ class TitleController(ScreenController):
         self.screen = screen
         self.game_surface = game_surface
         self.game_rect = game_rect
-        self.clock = clock
 
-        self.options: List[str] = [
+        self.options: list[str] = [
             "Start Game",
             "Highscores",
             "Instructions",
@@ -46,34 +44,34 @@ class TitleController(ScreenController):
         self.selected_index: int = 0
         self.current_view: TitleViewState = TitleViewState.MAIN
 
-    def run(self) -> Optional[ScreenType]:
-        """Execute the title screen loop until a state change occurs."""
-        while True:
-            next_screen = self._handle_input()
-            if next_screen is not None:
-                return next_screen
+    def run(
+        self, dt: float, events: list[pygame.event.Event]
+    ) -> Optional[ScreenType]:
+        """Execute a single frame for the title screen."""
+        next_screen = self._handle_input(events)
+        if next_screen is not None:
+            return next_screen
 
-            self.screen.fill((0, 0, 0))
+        self.screen.fill((0, 0, 0))
 
-            if self.current_view == TitleViewState.MAIN:
-                self.renderer.render_title(self)
-            elif self.current_view == TitleViewState.HIGHSCORES:
-                self.renderer.render_highscores(
-                    self, self.highscores_validator.scores
-                )
-            elif self.current_view == TitleViewState.INSTRUCTIONS:
-                self.renderer.render_instructions(self)
+        if self.current_view == TitleViewState.MAIN:
+            self.renderer.render_title(self)
+        elif self.current_view == TitleViewState.HIGHSCORES:
+            self.renderer.render_highscores(
+                self, self.highscores_validator.scores
+            )
+        elif self.current_view == TitleViewState.INSTRUCTIONS:
+            self.renderer.render_instructions(self)
 
-            self.screen.blit(self.game_surface, self.game_rect)
-            pygame.display.flip()
-            self.clock.tick(60)
+        self.screen.blit(self.game_surface, self.game_rect)
 
-    def _handle_input(self) -> Optional[ScreenType]:
+        return None
+
+    def _handle_input(
+        self, events: list[pygame.event.Event]
+    ) -> Optional[ScreenType]:
         """Process keyboard input based on the current active view."""
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit(0)
-
+        for event in events:
             if event.type == pygame.KEYDOWN:
                 if self.current_view == TitleViewState.MAIN:
                     next_screen = self._handle_main_menu_input(event.key)
@@ -81,7 +79,6 @@ class TitleController(ScreenController):
                         return next_screen
                 else:
                     self._handle_sub_menu_input(event.key)
-
         return None
 
     def _handle_main_menu_input(self, key: int) -> Optional[ScreenType]:
@@ -110,5 +107,5 @@ class TitleController(ScreenController):
         elif self.selected_index == 2:
             self.current_view = TitleViewState.INSTRUCTIONS
         elif self.selected_index == 3:
-            sys.exit(0)
+            pygame.event.post(pygame.event.Event(pygame.QUIT))
         return None
