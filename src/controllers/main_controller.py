@@ -5,7 +5,6 @@ from src.controllers.screen_controller import ScreenType
 from src.controllers.title_controller import TitleController
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import SettingsParser
-from src.models.states import EndViewState
 from src.views.title_renderer import TitleRenderer
 from src.models.game_stats import GameStats
 import os
