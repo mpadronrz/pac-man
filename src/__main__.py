@@ -1,10 +1,11 @@
 import sys
-
-import pygame
-
 from src.controllers.main_controller import MainController
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import file_parser, SettingsParser
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import pygame  # noqa: E402
 
 
 def main() -> None:

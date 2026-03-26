@@ -1,9 +1,10 @@
 from typing import TYPE_CHECKING
-
-import pygame
-
 if TYPE_CHECKING:
     from src.controllers.title_controller import TitleController
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import pygame  # noqa: E402
 
 
 class TitleRenderer:

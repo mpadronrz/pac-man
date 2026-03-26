@@ -1,12 +1,13 @@
 import sys
 from typing import Optional
-
-import pygame
-
 from src.controllers.screen_controller import ScreenController, ScreenType
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.states import EndViewState
 from src.views.end_renderer import EndRenderer
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import pygame  # noqa: E402
 
 
 class EndController(ScreenController):
@@ -27,7 +28,9 @@ class EndController(ScreenController):
         self.renderer = EndRenderer(screen)
         self.clock = pygame.time.Clock()
 
-    def run(self) -> Optional[ScreenType]:
+    def run(
+        self, dt: float, events: list[pygame.event.Event]
+    ) -> Optional[ScreenType]:
         """Executes the main loop for the end screen."""
         while True:
             next_screen = self._handle_input()
