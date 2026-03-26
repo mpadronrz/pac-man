@@ -7,6 +7,7 @@ from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import SettingsParser
 from src.models.states import EndViewState
 from src.views.title_renderer import TitleRenderer
+from src.models.game_stats import GameStats
 import os
 
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
@@ -20,6 +21,7 @@ class MainController:
         self,
         settings: SettingsParser,
         highscores: HighscoresValidator,
+        game_stats: GameStats,
     ) -> None:
         """Initializes the main controller and pygame display."""
         self.settings = settings
@@ -44,8 +46,8 @@ class MainController:
         )
         self.end_controller = EndController(
             score=0,
-            is_win=False,
             validator=self.highscores,
+            game_stats=game_stats,
             screen=self.screen,
         )
 
@@ -62,8 +64,9 @@ class MainController:
             if self.current_state == ScreenType.TITLE:
                 next_state = self.title_controller.run(dt, events)
             elif self.current_state == ScreenType.GAME:
-                self.end_controller.score = 5000
-                self.end_controller.current_view = EndViewState.WIN
+                self.end_controller.game_stats.score = 5000
+                self.end_controller.game_stats.current_level = 2
+                self.end_controller.update_result()
                 next_state = ScreenType.END
             elif self.current_state == ScreenType.END:
                 next_state = self.end_controller.run(dt, events)
