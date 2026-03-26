@@ -30,6 +30,7 @@ class GameStats:
         self.score = 0
         self.lives = config.lives
         self.current_level = 1
+        self.init_lives = config.lives
 
     def lose_life(self) -> bool:
         """
@@ -55,3 +56,11 @@ class GameStats:
         Adds one to current level.
         """
         self.current_level += 1
+
+    def reset_stats(self) -> None:
+        """
+        Reset game stats
+        """
+        self.score = 0
+        self.lives = self.init_lives
+        self.current_level = 1
