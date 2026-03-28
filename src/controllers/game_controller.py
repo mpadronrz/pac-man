@@ -41,6 +41,7 @@ class GameController(ScreenController):
         ).maze
         self.maze = Maze(level_matrix)
         self._respawn_entities()
+        self.renderer.new_level_setup(self.maze)
 
     def _find_safe_spawn(self) -> pygame.Vector2:
         center_row = self.settings.height // 2
