@@ -11,9 +11,9 @@ class PelletEffect(Enum):
 class EndViewState(Enum):
     """Enumeration of the different views within the end screen."""
 
-    WIN = 1
-    LOSE = 2
-    ENTER_NAME = 3
+    WIN = auto()
+    LOSE = auto()
+    ENTER_NAME = auto()
 
 
 class AssetType(Enum):
