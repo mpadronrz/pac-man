@@ -2,12 +2,9 @@ import os
 from typing import Optional
 from src.models.maze_model import Maze
 from src.models.directions import Direction
+from src.constants import CELL_SIZE, CELL_CENTER
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"
 from pygame import Vector2  # noqa: E402
-
-
-CELL_SIZE = 31
-CELL_CENTER = CELL_SIZE // 2
 
 
 class PacMan:
