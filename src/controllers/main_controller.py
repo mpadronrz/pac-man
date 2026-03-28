@@ -1,12 +1,15 @@
 import sys
 from typing import Optional
+
 from src.controllers.end_controller import EndController
 from src.controllers.screen_controller import ScreenType
 from src.controllers.title_controller import TitleController
+from src.models.game_stats import GameStats
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import SettingsParser
+from src.views.sprite_manager import SpriteManager
 from src.views.title_renderer import TitleRenderer
-from src.models.game_stats import GameStats
+
 import os
 
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
@@ -35,6 +38,10 @@ class MainController:
         self.game_rect = self.game_surface.get_rect(
             center=self.screen_rect.center
         )
+
+        self.sprite_manager = SpriteManager()
+        self.sprite_manager.load_assets("assets")
+
         self.title_renderer = TitleRenderer(self.game_surface)
         self.title_controller = TitleController(
             renderer=self.title_renderer,
