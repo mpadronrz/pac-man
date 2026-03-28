@@ -44,6 +44,6 @@ clean:
 	@rm -rf $(VENV)
 
 test: install
-	$(UV_RUN) pytest -v
+	$(UV_RUN) pytest
 
 .PHONY: all run clean lint lint-strict debug install test
