@@ -1,7 +1,4 @@
-from src.views.renderer import Renderer
-
-
-class GameRenderer(Renderer):
+class GameRenderer:
     def __init__(self):
         pass
 
