@@ -12,8 +12,8 @@ class SettingsParser(BaseModel):
 
     highscore_filename: str
     levels_quantity: int = Field(..., ge=1)
-    width: int = Field(..., ge=10)
-    height: int = Field(..., ge=10)
+    width: int = Field(..., ge=10, le=40)
+    height: int = Field(..., ge=10, le=40)
     lives: int = Field(..., ge=1)
     points_per_pacgum: int = Field(..., ge=0)
     points_per_super_pacgum: int = Field(..., ge=0)
