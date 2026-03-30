@@ -4,11 +4,15 @@ from typing import Optional
 from src.controllers.end_controller import EndController
 from src.controllers.screen_controller import ScreenType
 from src.controllers.title_controller import TitleController
+from src.controllers.game_controller import GameController
+
 from src.models.game_stats import GameStats
 from src.models.parser.highscores_validator import HighscoresValidator
 from src.models.parser.settings_parser import SettingsParser
+
 from src.views.sprite_manager import SpriteManager
 from src.views.title_renderer import TitleRenderer
+from src.views.game_renderer import GameRenderer
 
 import os
 
@@ -50,6 +54,16 @@ class MainController:
             game_surface=self.game_surface,
             game_rect=self.game_rect,
         )
+        self.game_renderer = GameRenderer(
+            screen=self.screen,
+            sprite_manager=self.sprite_manager,
+            settings=self.settings
+        )
+        self.game_controller = GameController(
+            renderer=self.game_renderer,
+            settings=self.settings,
+            game_stats=game_stats
+        )
         self.end_controller = EndController(
             score=0,
             validator=self.highscores,
@@ -70,10 +84,7 @@ class MainController:
             if self.current_state == ScreenType.TITLE:
                 next_state = self.title_controller.run(dt, events)
             elif self.current_state == ScreenType.GAME:
-                self.end_controller.game_stats.score = 5000
-                self.end_controller.game_stats.current_level = 2
-                self.end_controller.update_result()
-                next_state = ScreenType.END
+                next_state = self.game_controller.run(dt, events)
             elif self.current_state == ScreenType.END:
                 next_state = self.end_controller.run(dt, events)
 

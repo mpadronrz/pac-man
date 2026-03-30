@@ -1,10 +1,15 @@
 from src.constants import CELL_SIZE, CLYDE_RADIUS
 from src.models.directions import Direction
 from src.models.ghosts.base import Ghost
+from src.models.states import AssetType
 
 
 class Clyde(Ghost):
     """Model for the Clyde ghost."""
+    def __init__(self, position, speed = 100):
+        super().__init__(position, speed)
+        self.current_asset = AssetType.CLYDE_RIGHT
+        self.assets = (AssetType.CLYDE_LEFT, AssetType.CLYDE_RIGHT)
 
     def get_target_cell(
         self, pacman_cell: tuple[int, int], pacman_dir: Direction

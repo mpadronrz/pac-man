@@ -28,3 +28,12 @@ class Direction(Enum):
     @property
     def opposite(self) -> "Direction":
         return Direction(- self.x, - self.y)
+
+    def to_angle(self) -> int:
+        angle_map = {
+            (1, 0): 0,
+            (0, -1): 90,
+            (-1, 0): 180,
+            (0, 1): 270
+        }
+        return angle_map[(self.x, self.y)]

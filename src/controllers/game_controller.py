@@ -23,7 +23,12 @@ class GameController(ScreenController):
         self.settings = settings
         self.game_stats = game_stats
         self.pacman = PacMan(pygame.Vector2(), Direction.RIGHT)
-        self.ghosts: tuple[Ghost, ...] = (Blinky(), Inky(), Pynky(), Clyde())
+        self.ghosts: tuple[Ghost, ...] = (
+            Blinky(pygame.Vector2(CELL_CENTER, CELL_CENTER)),
+            Inky(pygame.Vector2((self.settings.width - 1) * CELL_SIZE + CELL_CENTER, CELL_CENTER)),
+            Pynky(pygame.Vector2(CELL_CENTER, (self.settings.height - 1) * CELL_SIZE + CELL_CENTER)),
+            Clyde(pygame.Vector2((self.settings.width - 1) * CELL_SIZE + CELL_CENTER, (self.settings.height - 1) * CELL_SIZE + CELL_CENTER)),
+        )
         self._prepare_level()
         self.pause = False
         self.options: list[str] = [
@@ -41,6 +46,7 @@ class GameController(ScreenController):
         ).maze
         self.maze = Maze(level_matrix)
         self._respawn_entities()
+        self.renderer.new_level_setup(self.maze)
 
     def _find_safe_spawn(self) -> pygame.Vector2:
         center_row = self.settings.height // 2
@@ -101,11 +107,11 @@ class GameController(ScreenController):
         pellet_final_state = self._handle_pellet_eaten()
         collision_final_state = self._handle_collision()
         self.renderer.render_game(
-            self.pacman, self.ghosts, self.maze, self.game_stats
+            self.pacman, self.ghosts, self.maze, self.game_stats, dt
         )
         if pellet_final_state is not None or collision_final_state is not None:
             return ScreenType.END
-        return ScreenType.GAME
+        return None
 
     def _move_entities(self, dt: float) -> None:
         """
@@ -114,7 +120,7 @@ class GameController(ScreenController):
         dt = min(dt, 0.1)
         self.pacman.move(self.maze, dt)
         for ghost in self.ghosts:
-            ghost.move(self.maze, dt)
+            ghost.move(self.maze, dt, self.pacman.current_cell, self.pacman.direction)
 
     def _handle_collision(self) -> Optional[ScreenType]:
         for ghost in self.ghosts:
@@ -174,11 +180,11 @@ class GameController(ScreenController):
         if self._handle_input_pause(events):
             if self.selected_index == 0:
                 self.pause = False
-                return ScreenType.GAME
+                return None
             else:
                 self._prepare_level()
                 return ScreenType.TITLE
-        return ScreenType.GAME
+        return None
 
     def _handle_input_pause(self, events: list[pygame.event.Event]) -> bool:
         for event in events:
