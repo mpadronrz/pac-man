@@ -1,6 +1,21 @@
+from src.constants import CELL_SIZE, CLYDE_RADIUS
+from src.models.directions import Direction
 from src.models.ghosts.base import Ghost
 
 
 class Clyde(Ghost):
-    def move(self, dt: float) -> None:
-        pass
+    """Model for the Clyde ghost."""
+
+    def get_target_cell(
+        self, pacman_cell: tuple[int, int], pacman_dir: Direction
+    ) -> tuple[int, int]:
+        """Calculates the target grid cell to reach."""
+        dist_sq = self.get_distance(self.current_cell, pacman_cell)
+        radius_sq = float(CLYDE_RADIUS**2)
+
+        if dist_sq < radius_sq:
+            target_x = int(self.init_position.x // CELL_SIZE)
+            target_y = int(self.init_position.y // CELL_SIZE)
+            return (target_x, target_y)
+
+        return pacman_cell
