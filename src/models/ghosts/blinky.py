@@ -1,9 +1,13 @@
 from src.models.directions import Direction
 from src.models.ghosts.base import Ghost
-
+from src.models.states import AssetType
 
 class Blinky(Ghost):
     """Model for the Blinky ghost."""
+    def __init__(self, position, speed = 100):
+        super().__init__(position, speed)
+        self.current_asset = AssetType.BLINKY_RIGHT
+        self.assets = (AssetType.BLINKY_LEFT, AssetType.BLINKY_RIGHT)
 
     def get_target_cell(
         self, pacman_cell: tuple[int, int], pacman_dir: Direction

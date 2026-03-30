@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from src.constants import CELL_CENTER, CELL_SIZE
 from src.models.directions import Direction
 from src.models.maze_model import Maze
+from src.models.states import AssetType
 
 import os
 
@@ -18,15 +19,17 @@ class Ghost(ABC):
     def __init__(
         self,
         position: Vector2,
-        direction: Direction,
-        speed: int = 100,
+        speed: int = 100
     ) -> None:
         """Initialize the ghost with position, direction and speed."""
         self.position = position
         self.init_position = position
-        self.direction = direction
+        self.direction = Direction.RIGHT
         self.vulnerable = False
         self.speed = speed
+        self.current_asset = AssetType.BLINKY_LEFT
+        self.assets = (AssetType.BLINKY_LEFT, AssetType.BLINKY_RIGHT)
+
 
     @property
     def current_cell(self) -> tuple[int, int]:
@@ -70,6 +73,10 @@ class Ghost(ABC):
 
             target = self.get_target_cell(pacman_cell, pacman_dir)
             self.direction = self._choose_next_direction(maze, target)
+            if self.direction == Direction.RIGHT:
+                self.current_asset = self.assets[1]
+            elif self.direction == Direction.LEFT:
+                self.current_asset = self.assets[0]
 
         self.position += movement * self.direction.vec
 
