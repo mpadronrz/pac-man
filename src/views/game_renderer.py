@@ -46,7 +46,9 @@ class GameRenderer:
         game_height = settings.height * CELL_SIZE
         self.offset_x = (self.screen.get_width() - game_width) // 2
         self.offset_y = (self.screen.get_height() - game_height) // 2
-        self.maze_surface = pygame.Surface((game_width, game_height))
+        self.maze_surface = pygame.Surface(
+            (game_width + WALL_THICKNESS, game_height + WALL_THICKNESS)
+        )
 
     def new_level_setup(self, maze: Maze) -> None:
         self.maze_surface.fill((0, 0, 0))
