@@ -123,6 +123,7 @@ class Ghost(ABC):
         """Teleport the ghost to the initial position."""
         self.position = Vector2(self.init_position)
         self.direction = Direction.RIGHT
+        self.vulnerable = False
 
     def change_status(self, vulnerable: bool) -> None:
         """Update the ghost's vulnerable state."""
