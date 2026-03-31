@@ -42,7 +42,7 @@ class MainController:
         self.game_rect = self.game_surface.get_rect(
             center=self.screen_rect.center
         )
-
+        self.game_stats = game_stats
         self.sprite_manager = SpriteManager()
         self.sprite_manager.load_assets("assets")
 
@@ -57,12 +57,12 @@ class MainController:
         self.game_renderer = GameRenderer(
             screen=self.screen,
             sprite_manager=self.sprite_manager,
-            settings=self.settings
+            settings=self.settings,
         )
         self.game_controller = GameController(
             renderer=self.game_renderer,
             settings=self.settings,
-            game_stats=game_stats
+            game_stats=game_stats,
         )
         self.end_controller = EndController(
             score=0,
@@ -85,10 +85,18 @@ class MainController:
                 next_state = self.title_controller.run(dt, events)
             elif self.current_state == ScreenType.GAME:
                 next_state = self.game_controller.run(dt, events)
+                if next_state == ScreenType.END:
+                    self.end_controller.update_result()
             elif self.current_state == ScreenType.END:
                 next_state = self.end_controller.run(dt, events)
 
             if next_state is not None:
+                if (
+                    self.current_state != ScreenType.TITLE
+                    and next_state == ScreenType.TITLE
+                ):
+                    self.game_stats.reset_stats()
+
                 self.current_state = next_state
 
             pygame.display.flip()
