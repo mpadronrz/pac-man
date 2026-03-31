@@ -2,8 +2,9 @@ import os
 from typing import Optional
 from src.models.maze_model import Maze
 from src.models.directions import Direction
-from src.constants import CELL_SIZE, CELL_CENTER
-os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"
+from src.constants import CELL_SIZE, CELL_CENTER, PACMAN_SPEED
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
 from pygame import Vector2  # noqa: E402
 
 
@@ -14,14 +15,16 @@ class PacMan:
         position: tuple[int, int]: Pacmans pixel at given time
         powerd_up: bool Indicates if it can eat ghosts
         direction: tuple[int, int]: direction in whihc to move
-        new_direction: Optional[tuple[int, int]]: next direction in whihc to move
+        new_direction: Optional[tuple[int, int]]:
+        next direction in which to move
     """
-    def __init__(self, position: Vector2, direction: Direction, speed: int = 100):
+
+    def __init__(self, position: Vector2, direction: Direction):
         self.position = position
         self.direction = direction
         self.new_direction: Optional[Direction] = None
         self.powerd_up = False
-        self.speed = speed
+        self.speed = PACMAN_SPEED
 
     @property
     def current_cell(self) -> tuple[int, int]:
@@ -69,7 +72,9 @@ class PacMan:
                 self.new_direction = None
 
             else:
-                vec_to_center = Vector2(self.current_cell_center) - self.position
+                vec_to_center = (
+                    Vector2(self.current_cell_center) - self.position
+                )
                 distance_to_center = vec_to_center.length()
                 is_center_ahead = vec_to_center.dot(self.direction.vec) >= 0
 

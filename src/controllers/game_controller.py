@@ -7,7 +7,8 @@ from src.models.ghosts import Ghost, Blinky, Inky, Pynky, Clyde
 from src.models.parser.settings_parser import SettingsParser
 from src.constants import CELL_SIZE, CELL_CENTER, COLLISION_THRESHOLD
 from mazegenerator.mazegenerator import MazeGenerator
-os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
 import pygame  # noqa: E402
 
 
@@ -25,16 +26,28 @@ class GameController(ScreenController):
         self.pacman = PacMan(pygame.Vector2(), Direction.RIGHT)
         self.ghosts: tuple[Ghost, ...] = (
             Blinky(pygame.Vector2(CELL_CENTER, CELL_CENTER)),
-            Inky(pygame.Vector2((self.settings.width - 1) * CELL_SIZE + CELL_CENTER, CELL_CENTER)),
-            Pynky(pygame.Vector2(CELL_CENTER, (self.settings.height - 1) * CELL_SIZE + CELL_CENTER)),
-            Clyde(pygame.Vector2((self.settings.width - 1) * CELL_SIZE + CELL_CENTER, (self.settings.height - 1) * CELL_SIZE + CELL_CENTER)),
+            Inky(
+                pygame.Vector2(
+                    (self.settings.width - 1) * CELL_SIZE + CELL_CENTER,
+                    CELL_CENTER,
+                )
+            ),
+            Pynky(
+                pygame.Vector2(
+                    CELL_CENTER,
+                    (self.settings.height - 1) * CELL_SIZE + CELL_CENTER,
+                )
+            ),
+            Clyde(
+                pygame.Vector2(
+                    (self.settings.width - 1) * CELL_SIZE + CELL_CENTER,
+                    (self.settings.height - 1) * CELL_SIZE + CELL_CENTER,
+                )
+            ),
         )
         self._prepare_level()
         self.pause = False
-        self.options: list[str] = [
-            "Resume Game",
-            "Quit Game"
-        ]
+        self.options: list[str] = ["Resume Game", "Quit Game"]
         self.selected_index: int = 0
 
     def _prepare_level(self) -> None:
@@ -120,7 +133,9 @@ class GameController(ScreenController):
         dt = min(dt, 0.1)
         self.pacman.move(self.maze, dt)
         for ghost in self.ghosts:
-            ghost.move(self.maze, dt, self.pacman.current_cell, self.pacman.direction)
+            ghost.move(
+                self.maze, dt, self.pacman.current_cell, self.pacman.direction
+            )
 
     def _handle_collision(self) -> Optional[ScreenType]:
         for ghost in self.ghosts:
