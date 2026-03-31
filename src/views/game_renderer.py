@@ -173,10 +173,6 @@ class GameRenderer:
         )
         self.screen.blit(score_surf, (20, 20))
 
-        lives_surf = self.font.render(
-            f"LIVES: {stats.lives}", True, (255, 255, 255)
-        )
-        self.screen.blit(lives_surf, (self.screen.get_width() - 150, 20))
         life_sprite = self.sprite_manager.get_asset(AssetType.PACMAN_OPENED)
         life_sprite = pygame.transform.scale(life_sprite, (24, 24))
         for i in range(stats.lives):
@@ -193,7 +189,7 @@ class GameRenderer:
         self.screen.blit(title_surf, title_rect)
 
         for i, text in enumerate(options):
-            color = (255, 255, 255) if i == selected_index else (255, 255, 0)
+            color = (255, 255, 0) if i == selected_index else (255, 255, 255)
             opt_surf = self.font.render(text, True, color)
             opt_rect = opt_surf.get_rect(
                 centerx=screen_rect.centerx, y=350 + i * 60
