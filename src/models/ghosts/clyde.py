@@ -5,9 +5,11 @@ from src.models.states import AssetType
 
 
 class Clyde(Ghost):
-    """Model for the Clyde ghost."""
-    def __init__(self, position, speed = 100):
-        super().__init__(position, speed)
+    """Orange, it actively pursues Pac-Man until it gets
+    within a CLYDE_RADIUS, at which point it
+    retreats towards its designated corner."""
+    def __init__(self, position):
+        super().__init__(position)
         self.current_asset = AssetType.CLYDE_RIGHT
         self.assets = (AssetType.CLYDE_LEFT, AssetType.CLYDE_RIGHT)
 

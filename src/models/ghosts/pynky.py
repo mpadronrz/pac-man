@@ -4,9 +4,11 @@ from src.models.states import AssetType
 
 
 class Pynky(Ghost):
-    """Model for the Pynky ghost."""
-    def __init__(self, position, speed = 100):
-        super().__init__(position, speed)
+    """Pink, it attempts to ambush Pac-Man by aiming for
+    the space four tiles ahead of his current direction."""
+
+    def __init__(self, position):
+        super().__init__(position)
         self.current_asset = AssetType.PINKY_RIGHT
         self.assets = (AssetType.PINKY_LEFT, AssetType.PINKY_RIGHT)
 
@@ -14,6 +16,6 @@ class Pynky(Ghost):
         self, pacman_cell: tuple[int, int], pacman_dir: Direction
     ) -> tuple[int, int]:
         """Calculates the target grid cell to reach."""
-        target_x = pacman_cell[0] + (pacman_dir.x * 2)
-        target_y = pacman_cell[1] + (pacman_dir.y * 2)
+        target_x = pacman_cell[0] + (pacman_dir.x * 4)
+        target_y = pacman_cell[1] + (pacman_dir.y * 4)
         return (target_x, target_y)
