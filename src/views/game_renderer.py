@@ -105,7 +105,9 @@ class GameRenderer:
         ghosts: tuple[Ghost, ...],
         maze: Maze,
         stats: GameStats,
-        dt: float
+        dt: float,
+        cheat_mode: bool,
+        time_left: float
     ) -> None:
         self.screen.fill((0, 0, 0))
 
@@ -118,7 +120,7 @@ class GameRenderer:
         self._draw_pellets(maze)
         self._draw_pacman(pacman)
         self._draw_ghosts(ghosts)
-        self._draw_ui(stats)
+        self._draw_ui(stats, cheat_mode, time_left)
 
         pygame.display.flip()
 
@@ -167,11 +169,26 @@ class GameRenderer:
             rect = sprite.get_rect(center=render_pos)
             self.screen.blit(sprite, rect)
 
-    def _draw_ui(self, stats: GameStats) -> None:
+    def _draw_ui(self, stats: GameStats, cheat_mode: bool, time_left: float) -> None:
         score_surf = self.font.render(
             f"SCORE: {stats.score}", True, (255, 255, 255)
         )
         self.screen.blit(score_surf, (20, 20))
+
+        timer_surf = self.font.render(
+            f"Timer: {time_left:.1f}", True, (255, 255, 255)
+        )
+        timer_rect = timer_surf.get_rect()
+        timer_rect.topright = (self.screen.get_width() - 20, 20)
+        self.screen.blit(timer_surf, timer_rect)
+
+        if cheat_mode:
+            cheat_surf = self.font.render(
+                "CHEAT_MODE", True, (255, 255, 255)
+            )
+            cheat_rect = cheat_surf.get_rect()
+            cheat_rect.midtop = (self.screen.get_width() // 2, 20)
+            self.screen.blit(cheat_surf, cheat_rect)
 
         life_sprite = self.sprite_manager.get_asset(AssetType.PACMAN_OPENED)
         life_sprite = pygame.transform.scale(life_sprite, (24, 24))
