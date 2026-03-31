@@ -1,5 +1,7 @@
 import os
 from typing import Optional
+from collections import deque
+import random
 from src.controllers.screen_controller import ScreenController, ScreenType
 from src.views.game_renderer import GameRenderer
 from src.models import PacMan, Maze, Direction, GameStats, PelletEffect
@@ -49,6 +51,8 @@ class GameController(ScreenController):
         self.pause = False
         self.options: list[str] = ["Resume Game", "Quit Game"]
         self.selected_index: int = 0
+        self.cheat_mode = False
+        self.key_queue: deque[int] = deque(maxlen=4)
 
     def _prepare_level(self) -> None:
         self.timer = 0.0
@@ -86,6 +90,11 @@ class GameController(ScreenController):
     def _handle_input(self, events: list[pygame.event.Event]) -> None:
         for event in events:
             if event.type == pygame.KEYDOWN:
+                self.key_queue.append(event.key)
+                if self.key_queue == deque(
+                    [pygame.K_o, pygame.K_k, pygame.K_t, pygame.K_o]
+                ):
+                    self.cheat_mode = True
                 if event.key == pygame.K_ESCAPE:
                     self.pause = True
                 elif event.key == pygame.K_RIGHT or event.key == pygame.K_d:
@@ -96,6 +105,25 @@ class GameController(ScreenController):
                     self.pacman.change_direction(Direction.UP)
                 elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
                     self.pacman.change_direction(Direction.DOWN)
+                if self.cheat_mode is True:
+                    self._handle_cheatmode_key(event.key)
+
+    def _handle_cheatmode_key(self, key: int) -> None:
+        if key == pygame.K_p:
+            self.game_stats.add_score("pellet")
+        elif key == pygame.K_t:
+            row = random.randint(0, self.settings.height - 1)
+            col = random.randint(0, self.settings.width - 1)
+            self.pacman.spawn_at(
+                pygame.Vector2(
+                    CELL_SIZE * col + CELL_CENTER,
+                    CELL_SIZE * row + CELL_CENTER,
+                )
+            )
+        elif key == pygame.K_l:
+            self.game_stats.lives += 1
+        elif key == pygame.K_o:
+            self.timer -= 10
 
     def run(
         self, dt: float, events: list[pygame.event.Event]
@@ -120,7 +148,13 @@ class GameController(ScreenController):
         pellet_final_state = self._handle_pellet_eaten()
         collision_final_state = self._handle_collision()
         self.renderer.render_game(
-            self.pacman, self.ghosts, self.maze, self.game_stats, dt
+            self.pacman,
+            self.ghosts,
+            self.maze,
+            self.game_stats,
+            dt,
+            self.cheat_mode,
+            self.settings.level_max_time - self.timer
         )
         if pellet_final_state is not None or collision_final_state is not None:
             return ScreenType.END
@@ -204,6 +238,9 @@ class GameController(ScreenController):
     def _handle_input_pause(self, events: list[pygame.event.Event]) -> bool:
         for event in events:
             if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.selected_index = 0
+                    return True
                 if event.key == pygame.K_RETURN:
                     return True
                 elif (
