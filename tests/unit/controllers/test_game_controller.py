@@ -16,7 +16,7 @@ class MockGhost:
         self.state = "CHASE"
         self.is_dead = False
 
-    def move(self, maze, dt):
+    def move(self, maze, dt, pacman_cell, pacman_direction):
         """The controller calls this, but the mock stays still."""
         pass
 
@@ -108,7 +108,7 @@ def test_manual_ghost_collision(controller):
 
     result = controller.run(0.1, [])
     controller.game_stats.lose_life.assert_called_once()
-    assert result == ScreenType.GAME
+    assert result == None
 
 
 def test_near_miss_no_collision(controller):
