@@ -51,11 +51,23 @@ class GameRenderer:
         )
 
     def new_level_setup(self, maze: Maze) -> None:
+        """
+        Pre-renders the static maze walls onto a dedicated
+        surface for a new level.
+
+        Args:
+            maze: The current level's Maze instance.
+        """
         self.maze_surface.fill((0, 0, 0))
         self._draw_walls_to_surface(maze)
 
     def _draw_walls_to_surface(self, maze: Maze) -> None:
-        """Dibuja las paredes usando la lógica de bitmask (1, 2, 4, 8)."""
+        """
+        Draws the maze walls onto the maze surface using bitmask logic
+
+        Args:
+            maze: The current level's Maze instance containing the wall matrix
+        """
         for r, row in enumerate(maze.matrix):
             for c, mask in enumerate(row):
                 x = c * CELL_SIZE
@@ -111,6 +123,18 @@ class GameRenderer:
         cheat_mode: bool,
         time_left: float
     ) -> None:
+        """
+        Renders the complete current frame of the game.
+
+        Args:
+            pacman: The PacMan model instance.
+            ghosts: A tuple of Ghost model instances.
+            maze: The Maze model instance.
+            stats: The GameStats instance for scoring and lives.
+            dt: Delta time since the last frame.
+            cheat_mode: Boolean indicating if cheat mode is active.
+            time_left: The remaining time for the current level.
+        """
         self.screen.fill((0, 0, 0))
 
         self.animation_timer += dt
@@ -127,7 +151,12 @@ class GameRenderer:
         pygame.display.flip()
 
     def _draw_pellets(self, maze: Maze) -> None:
-        """Dibuja paredes y pellets."""
+        """
+        Draws the normal and super pellets based on the pellet matrix.
+
+        Args:
+            maze: The Maze model instance.
+        """
         for r, row in enumerate(maze.pellet_maze):
             for c, cell in enumerate(row):
                 x = self.offset_x + c * CELL_SIZE + CELL_CENTER
@@ -142,6 +171,12 @@ class GameRenderer:
                     )
 
     def _draw_pacman(self, pacman: PacMan) -> None:
+        """
+        Draws Pac-Man with the correct rotation and animation frame.
+
+        Args:
+            pacman: The PacMan model instance.
+        """
         asset_type = (
             AssetType.PACMAN_OPENED
             if self.use_open_mouth
@@ -158,6 +193,12 @@ class GameRenderer:
         self.screen.blit(sprite, rect)
 
     def _draw_ghosts(self, ghosts: tuple[Ghost, ...]) -> None:
+        """
+        Draws the ghosts, handling their normal and frightened states.
+
+        Args:
+            ghosts: A tuple of Ghost model instances.
+        """
         for ghost in ghosts:
             if ghost.vulnerable:
                 asset_type = AssetType.FRIGHTENED_GHOST
@@ -171,7 +212,18 @@ class GameRenderer:
             rect = sprite.get_rect(center=render_pos)
             self.screen.blit(sprite, rect)
 
-    def _draw_ui(self, stats: GameStats, cheat_mode: bool, time_left: float) -> None:
+    def _draw_ui(
+        self, stats: GameStats, cheat_mode: bool, time_left: float
+    ) -> None:
+        """
+        Draws the user interface including score, timer, lives,
+        and cheat mode indicator.
+
+        Args:
+            stats: The GameStats instance.
+            cheat_mode: Boolean indicating if cheat mode is active.
+            time_left: The remaining time for the current level.
+        """
         score_surf = self.font.render(
             f"SCORE: {stats.score}", True, (255, 255, 255)
         )
@@ -200,7 +252,13 @@ class GameRenderer:
             self.screen.blit(life_sprite, (x, y))
 
     def render_pause(self, options: list[str], selected_index: int) -> None:
-        """Menú de pausa coherente con el estilo de TitleRenderer."""
+        """
+        Renders the pause menu screen.
+
+        Args:
+            options: A list of string options to display in the menu.
+            selected_index: The index of the currently selected option.
+        """
         screen_rect = self.screen.get_rect()
 
         title_surf = self.pause_font.render("PAUSED", True, (255, 255, 0))
