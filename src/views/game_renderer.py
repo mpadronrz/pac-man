@@ -229,6 +229,13 @@ class GameRenderer:
         )
         self.screen.blit(score_surf, (20, 20))
 
+        level_surf = self.font.render(
+            f"LEVEL: {stats.current_level}", True, (255, 255, 255)
+        )
+        level_rect = level_surf.get_rect()
+        level_rect.bottomleft = (20, self.screen.get_height() - 20)
+        self.screen.blit(level_surf, level_rect)
+
         timer_surf = self.font.render(
             f"Timer: {time_left:.1f}", True, (255, 255, 255)
         )
