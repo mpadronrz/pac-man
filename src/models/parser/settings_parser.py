@@ -2,7 +2,7 @@ import json
 import sys
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 
 class SettingsParser(BaseModel):
