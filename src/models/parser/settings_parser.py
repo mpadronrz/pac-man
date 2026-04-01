@@ -8,8 +8,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 class SettingsParser(BaseModel):
     """Data model for the game settings."""
 
-    model_config = ConfigDict(extra="forbid")
-
     highscore_filename: str
     levels_quantity: int = Field(..., ge=1)
     width: int = Field(..., ge=10, le=40)
