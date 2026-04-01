@@ -1,9 +1,10 @@
+MAIN = pac-man.py
 SRC = src
 CONFIG_FILE = config.json
 VENV = .venv
 VENV_FILE = $(VENV)/.pyinstall.timestamp
 UV_FILES = pyproject.toml uv.lock
-UV_RUN = uv run python3 -m
+UV_RUN = uv run python3
 
 all: install run
 
@@ -16,25 +17,18 @@ $(VENV_FILE): $(UV_FILES)
 
 run: install
 	@echo "Running..."
-	$(UV_RUN) $(SRC) $(CONFIG_FILE)
+	$(UV_RUN) $(MAIN) $(CONFIG_FILE)
 
 debug: install
 	@echo "debugging..."
-	$(UV_RUN) pdb -m $(SRC) $(CONFIG_FILE)
+	$(UV_RUN) -m pdb $(MAIN) $(CONFIG_FILE)
 
 lint: install
 	@echo "Linting..."
 	@echo "Flake8: "
-	$(UV_RUN) flake8 src
+	$(UV_RUN) -m flake8 src
 	@echo "Mypy: "
-	$(UV_RUN) mypy src --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
-
-lint-strict: install
-	@echo "Linting strictly..."
-	@echo "Flake8: "
-	$(UV_RUN) flake8 src
-	@echo "Mypy: "
-	$(UV_RUN) mypy src --strict
+	$(UV_RUN) -m mypy src --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 clean:
 	@echo "Cleaning temporary files..."
@@ -44,6 +38,6 @@ clean:
 	@rm -rf $(VENV)
 
 test: install
-	$(UV_RUN) pytest
+	$(UV_RUN) -m pytest
 
-.PHONY: all run clean lint lint-strict debug install test
+.PHONY: all run clean lint debug install test
