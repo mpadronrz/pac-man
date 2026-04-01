@@ -1,5 +1,4 @@
 import json
-import sys
 from typing import List, Tuple
 
 from pydantic import BaseModel
