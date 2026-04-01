@@ -73,4 +73,3 @@ class HighscoresValidator(BaseModel):
                 json.dump({"scores": self.scores}, f, indent=4)
         except OSError as e:
             print(f"Error writing to {self.filename}: {e}")
-            sys.exit(1)
