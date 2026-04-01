@@ -60,7 +60,7 @@ class GameController(ScreenController):
                 )
             ),
         )
-        self._prepare_level(seed = self.settings.seed)
+        self._prepare_level(seed=self.settings.seed)
         self.pause = False
         self.options: list[str] = ["Resume Game", "Quit Game"]
         self.selected_index: int = 0
@@ -79,7 +79,7 @@ class GameController(ScreenController):
         self.pause = False
         self.power_up_timer: Optional[float] = None
         level_matrix = MazeGenerator(
-            (self.settings.width, self.settings.height), seed = seed
+            (self.settings.width, self.settings.height), seed=seed
         ).maze
         self.maze = Maze(level_matrix)
         self._respawn_entities()
