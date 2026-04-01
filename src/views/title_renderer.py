@@ -99,7 +99,30 @@ class TitleRenderer:
         self.surface.fill((0, 0, 0))
         screen_rect = self.surface.get_rect()
 
-        text = "Instructions: Arrow keys to move, Enter to select"
-        text_surface = self.font.render(text, True, self.color_normal)
-        rect = text_surface.get_rect(center=screen_rect.center)
-        self.surface.blit(text_surface, rect)
+        instructions = [
+            "PAC-MAN: GAME INSTRUCTIONS",
+            "",
+            "OBJECTIVE:",
+            "Navigate the maze and consume all pellets.",
+            "Avoid ghosts to survive.",
+            "",
+            "CONTROLS:",
+            "Arrow/WASD Keys: Move Pac-Man",
+            "Enter: Start/Confirm",
+            "ESC: Pause",
+            "",
+            "RULES:",
+            "Eat Super Pellets to make ghosts vulnerable.",
+            "Eat vulnerable ghosts for bonus points.",
+        ]
+
+        font_height = self.font.get_height()
+        total_height = len(instructions) * font_height
+        start_y = screen_rect.centery - (total_height // 2)
+
+        for i, line in enumerate(instructions):
+            text_surface = self.font.render(line, True, self.color_normal)
+            rect = text_surface.get_rect(
+                center=(screen_rect.centerx, start_y + (i * font_height))
+            )
+            self.surface.blit(text_surface, rect)
