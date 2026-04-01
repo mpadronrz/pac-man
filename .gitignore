@@ -2,3 +2,6 @@
 __pycache__/
 mazegenerator/
 test_file.py
+dist/
+*.spec
+build/

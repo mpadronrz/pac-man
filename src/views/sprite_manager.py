@@ -1,4 +1,5 @@
 import os
+import sys
 from typing import Dict
 
 from src.constants import SPRITE_SCALE_RATIO
@@ -6,6 +7,15 @@ from src.models.states import AssetType
 
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
 import pygame  # noqa: E402
+
+
+def get_resource_path(relative_path: str) -> str:
+    """Get absolute path to resource for PyInstaller bundled files."""
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 
 class SpriteManager:
@@ -23,7 +33,8 @@ class SpriteManager:
 
     def _load_and_scale(self, path: str) -> pygame.Surface:
         """Helper to load an image from disk and scale it immediately."""
-        surface = pygame.image.load(path).convert_alpha()
+        absolute_path = get_resource_path(path)
+        surface = pygame.image.load(absolute_path).convert_alpha()
         return self.scale(surface, float(SPRITE_SCALE_RATIO))
 
     def load_assets(self, assets_dir: str) -> None:
