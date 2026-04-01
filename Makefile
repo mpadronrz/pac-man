@@ -12,7 +12,7 @@ install: $(VENV_FILE)
 
 $(VENV_FILE): $(UV_FILES)
 	@echo "Installing..."
-	UV_SKIP_WHEEL_FILENAME_CHECK=1 uv sync
+	uv sync
 	@touch $(VENV_FILE)
 
 run: install
