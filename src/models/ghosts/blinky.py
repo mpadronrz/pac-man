@@ -1,12 +1,16 @@
 from src.models.directions import Direction
 from src.models.ghosts.base import Ghost
 from src.models.states import AssetType
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+from pygame import Vector2  # noqa: E402
 
 
 class Blinky(Ghost):
     """Red, it relentlessly chases Pac-Man by directly
     targeting his exact current tile on the maze."""
-    def __init__(self, position):
+    def __init__(self, position: Vector2) -> None:
         super().__init__(position)
         self.current_asset = AssetType.BLINKY_RIGHT
         self.assets = (AssetType.BLINKY_LEFT, AssetType.BLINKY_RIGHT)

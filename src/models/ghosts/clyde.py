@@ -2,13 +2,17 @@ from src.constants import CELL_SIZE, CLYDE_RADIUS
 from src.models.directions import Direction
 from src.models.ghosts.base import Ghost
 from src.models.states import AssetType
+import os
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+from pygame import Vector2  # noqa: E402
 
 
 class Clyde(Ghost):
     """Orange, it actively pursues Pac-Man until it gets
     within a CLYDE_RADIUS, at which point it
     retreats towards its designated corner."""
-    def __init__(self, position):
+    def __init__(self, position: Vector2) -> None:
         super().__init__(position)
         self.current_asset = AssetType.CLYDE_RIGHT
         self.assets = (AssetType.CLYDE_LEFT, AssetType.CLYDE_RIGHT)

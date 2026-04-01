@@ -73,7 +73,7 @@ class Ghost(ABC):
             if self.vulnerable is False:
                 target = self.get_target_cell(pacman_cell, pacman_dir)
             else:
-                target = self.init_position
+                target = (int(self.init_position.x), int(self.init_position.y))
             self.direction = self._choose_next_direction(maze, target)
             if self.direction == Direction.RIGHT:
                 self.current_asset = self.assets[1]
