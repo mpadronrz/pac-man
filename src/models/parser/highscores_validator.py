@@ -27,12 +27,9 @@ class HighscoresValidator(BaseModel):
                     (str(item[0])[:3].upper(), int(item[1]))
                     for item in raw_scores
                 ]
-        except (FileNotFoundError, json.JSONDecodeError):
+        except (FileNotFoundError, json.JSONDecodeError, OSError):
             self.scores = []
             needs_rewrite = True
-        except OSError as e:
-            print(f"Error reading {self.filename}: {e}")
-            sys.exit(1)
 
         original_scores = list(self.scores)
         self.scores.sort(key=lambda x: x[1], reverse=True)
