@@ -27,10 +27,9 @@ def get_exec_dir() -> str:
 
 def get_resource_path(relative_path: str) -> str:
     """Get absolute path to resource for PyInstaller bundled files."""
-    try:
-        base_path = sys._MEIPASS
-    except AttributeError:
-        base_path = os.path.abspath(os.path.dirname(__file__))
+    base_path = getattr(
+        sys, "_MEIPASS", os.path.abspath(os.path.dirname(__file__))
+    )
     return os.path.join(base_path, relative_path)
 
 
