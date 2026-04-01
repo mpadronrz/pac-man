@@ -60,23 +60,26 @@ class GameController(ScreenController):
                 )
             ),
         )
-        self._prepare_level()
+        self._prepare_level(seed = self.settings.seed)
         self.pause = False
         self.options: list[str] = ["Resume Game", "Quit Game"]
         self.selected_index: int = 0
         self.cheat_mode = False
         self.key_queue: deque[int] = deque(maxlen=4)
 
-    def _prepare_level(self) -> None:
+    def _prepare_level(self, seed: int = 0) -> None:
         """
         Initializes or resets the level, generating a new maze and
         spawning entities
+
+        Args:
+            seed: The seed used for random maze generation. Defaults to 0.
         """
         self.timer = 0.0
         self.pause = False
         self.power_up_timer: Optional[float] = None
         level_matrix = MazeGenerator(
-            (self.settings.width, self.settings.height)
+            (self.settings.width, self.settings.height), seed = seed
         ).maze
         self.maze = Maze(level_matrix)
         self._respawn_entities()
@@ -186,9 +189,8 @@ class GameController(ScreenController):
 
         self.timer += dt
         if self.timer > self.settings.level_max_time:
-            self._prepare_level()
+            self._prepare_level(seed=self.settings.seed)
             return ScreenType.END
-
         if self.power_up_timer is not None:
             self.power_up_timer -= dt
             if self.power_up_timer <= 0:
@@ -251,7 +253,7 @@ class GameController(ScreenController):
             ScreenType.END if the player runs out of lives, otherwise None.
         """
         if not self.game_stats.lose_life():
-            self._prepare_level()
+            self._prepare_level(seed=self.settings.seed)
             return ScreenType.END
         self._respawn_entities()
         return None
@@ -284,6 +286,7 @@ class GameController(ScreenController):
         elif pellet_effect == PelletEffect.GAME_OVER:
             self.game_stats.next_level()
             if self.game_stats.current_level > self.game_stats.max_level:
+                self._prepare_level(seed=self.settings.seed)
                 return ScreenType.END
             self._prepare_level()
         return None
@@ -318,7 +321,7 @@ class GameController(ScreenController):
                 self.pause = False
                 return None
             else:
-                self._prepare_level()
+                self._prepare_level(seed=self.settings.seed)
                 return ScreenType.TITLE
         return None
 
