@@ -95,7 +95,7 @@ def test_huge_movement(controller):
 
     moved_distance_x = controller.pacman.position.x - start_x
     moved_distance_y = controller.pacman.position.y - start_y
-    assert moved_distance_x == pytest.approx(10.0)
+    assert moved_distance_x == pytest.approx(controller.pacman.speed * 0.1)
     assert moved_distance_y == pytest.approx(0.0)
 
 
