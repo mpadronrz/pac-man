@@ -1,4 +1,4 @@
-# Pac-Man 👻
+# Pac-Man 🕹️
 
 **A fully playable Pac-Man clone built from scratch with Python, Pygame, and a clean MVC architecture.**
 
@@ -43,7 +43,7 @@ Controllers process input, update models, and tell views what to draw. They neve
 | `EndController` | Win/lose display, highscore name entry (3-char input), score persistence |
 | `ScreenController` | Abstract base — defines the `run(dt, events) → Optional[ScreenType]` contract |
 
-### Views — Pure Rendering
+### Views — Rendering
 
 Views receive data and draw it. They hold no game state and make no decisions.
 
@@ -78,6 +78,25 @@ When Pac-Man eats a super pellet, all ghosts enter **vulnerable mode** — they 
 - **Procedural Generation**: Mazes are generated at runtime via a seed-based algorithm (`mazegenerator`), ensuring replayability with deterministic layouts.
 - **Input Buffering**: Pac-Man's direction input is buffered ahead of intersections, mirroring the original arcade feel.
 - **Config Validation**: All game parameters are externalized in `config.json` and validated at startup with Pydantic, with automatic fallback to defaults.
+
+---
+
+## Configuration
+
+The game is configured via a `config.json` file that controls maze dimensions (`width`, `height`), number of `lives`, `levels_quantity`, scoring values, maze generation `seed`, and `level_max_time`. All fields are validated with Pydantic at startup — if the file is missing or malformed, the game falls back to `default_files/default_config.json` automatically.
+
+## Highscores
+
+Scores are persisted in a JSON file (path defined in config). The leaderboard is sorted in descending order on load and on every insertion. A new score is only added if it matches or exceeds the lowest score on the board.
+
+## Controls
+
+| Key | Action |
+|:---|:---|
+| `↑` `↓` `←` `→` / `W` `A` `S` `D` | Move Pac-Man (input is buffered) |
+| `Esc` | Pause / Resume |
+| `Enter` | Confirm selection |
+| `Backspace` | Go back in menus |
 
 ---
 
